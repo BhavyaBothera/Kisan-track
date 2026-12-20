@@ -260,3 +260,132 @@
   .nexus-grid { grid-template-columns: 1fr; }
   .nexus-header h1 { font-size: 1.6rem; }
 }
+
+/* ── AgriTech Command Center visual pass ─────────────────── */
+:root {
+  --kt-forest: #101710;
+  --kt-pine: #1b281b;
+  --kt-pine-raised: #202d20;
+  --kt-chartreuse: #b7f34a;
+  --kt-ivory: #f4f7ec;
+  --kt-sage: #a7b29e;
+  --kt-line: rgba(183, 243, 74, 0.14);
+}
+
+.nexus-header {
+  border-left-color: var(--kt-chartreuse);
+  padding: 4px 0 4px 22px;
+  margin-bottom: 28px;
+  border-image: linear-gradient(180deg, var(--kt-chartreuse), rgba(183, 243, 74, 0.12)) 1;
+}
+
+.nexus-header h1 {
+  color: var(--kt-ivory);
+  text-shadow: 0 8px 36px rgba(183, 243, 74, 0.12);
+  text-transform: none;
+  letter-spacing: -0.045em;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+}
+
+.nexus-header .subtitle {
+  color: var(--kt-sage);
+  opacity: 1;
+  font-family: var(--font-body);
+  letter-spacing: 0.01em;
+}
+
+.nexus-grid { gap: 14px; margin-bottom: 28px; }
+
+.nexus-card {
+  background: linear-gradient(145deg, rgba(32, 45, 32, 0.88), rgba(19, 28, 19, 0.92));
+  border: 1px solid rgba(183, 243, 74, 0.10);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(14px);
+  padding: clamp(18px, 2vw, 26px);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.nexus-card::before {
+  width: 54px; height: 54px;
+  border-color: var(--kt-chartreuse);
+  opacity: 0.24;
+}
+
+.nexus-card:hover {
+  transform: translateY(-4px);
+  background: linear-gradient(145deg, rgba(37, 53, 36, 0.96), rgba(20, 30, 20, 0.96));
+  border-color: rgba(183, 243, 74, 0.28);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.24), 0 0 24px rgba(183, 243, 74, 0.045);
+}
+
+.nexus-card .label {
+  color: #a7b29e;
+  font-size: 0.68rem;
+  letter-spacing: 0.11em;
+  font-weight: 700;
+}
+
+.nexus-card .value {
+  color: var(--kt-ivory);
+  font-size: clamp(2rem, 3vw, 2.65rem);
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+}
+
+.nexus-card .delta {
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  letter-spacing: 0.01em;
+  color: var(--kt-sage);
+}
+
+.nexus-bio-container { grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.7fr); gap: 16px; margin-bottom: 30px; }
+
+.nexus-bio-gauge {
+  min-height: 300px;
+  background: radial-gradient(ellipse at 50% 42%, rgba(183, 243, 74, 0.11), transparent 62%), linear-gradient(145deg, #1b281b, #111a11);
+  border-color: var(--kt-line);
+  border-radius: 22px;
+  padding: 24px;
+}
+
+.nexus-bio-gauge svg { filter: drop-shadow(0 0 12px rgba(183, 243, 74, 0.16)); max-width: 100%; height: auto; }
+.nexus-bio-score .num { color: var(--kt-ivory); text-shadow: 0 0 24px rgba(183, 243, 74, 0.12); letter-spacing: -0.06em; }
+.nexus-bio-score .lab { color: var(--kt-chartreuse); letter-spacing: 0.13em; }
+
+.nexus-stat-pill { background: rgba(183, 243, 74, 0.08); border-color: rgba(183, 243, 74, 0.16); color: var(--kt-chartreuse); }
+
+.nexus-bio-container > .nexus-card { min-width: 0; border-radius: 22px; }
+.nexus-bio-container .nexus-header { border-left-color: rgba(183, 243, 74, 0.7); }
+.nexus-bio-container .nexus-header h4 { color: var(--kt-ivory); letter-spacing: -0.01em; }
+.nexus-bio-container .nexus-header .subtitle { color: var(--kt-sage); font-family: var(--font-body); }
+
+.section-title { color: var(--kt-ivory); letter-spacing: -0.025em; }
+.section-title i { color: var(--kt-chartreuse); }
+
+.nexus-gauge-card { background: linear-gradient(145deg, #1b281b, #111a11); border-color: var(--kt-line); border-radius: 20px; }
+.nexus-gauge-card:hover { border-color: rgba(183, 243, 74, 0.26); background: #1b281b; }
+
+@media (max-width: 1100px) {
+  .nexus-bio-container { grid-template-columns: minmax(0, 1fr); }
+  .nexus-bio-gauge { min-height: 280px; }
+}
+
+@media (max-width: 600px) {
+  .nexus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .nexus-card { padding: 16px; border-radius: 16px; }
+  .nexus-card .label { font-size: 0.61rem; letter-spacing: 0.08em; }
+  .nexus-card .value { font-size: 2rem; }
+  .nexus-card .delta { font-size: 0.66rem; flex-wrap: wrap; }
+  .nexus-header { padding-left: 14px; margin-bottom: 22px; }
+  .nexus-bio-gauge { min-height: 260px; padding: 20px; }
+  .nexus-bio-gauge svg { width: min(220px, 100%); }
+  .nexus-bio-score .num { font-size: 3.2rem; }
+  .nexus-bio-container { gap: 12px; margin-bottom: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexus-card, .nexus-gauge-card, .nexus-pulse-dot { transition: none; animation: none; }
+  .nexus-card:hover { transform: none; }
+}
