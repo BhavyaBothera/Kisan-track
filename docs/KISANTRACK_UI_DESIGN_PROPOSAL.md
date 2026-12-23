@@ -67,3 +67,12 @@ Build a distinct, premium livestock intelligence product: a blend of modern Agri
 
 ## Initial dashboard reference implementation
 This proposal is documentation first. The first visual pass should be scoped to shared styling and dashboard only, then reviewed before broad rollout.
+
+## Visual implementation acceptance checklist
+- [ ] Shared token names are documented and reused rather than introducing page-specific color values.
+- [ ] Focus-visible rings are apparent against the dark surfaces.
+- [ ] Reduced-motion users do not receive looping decorative animation.
+- [ ] Dashboard panels collapse cleanly at tablet/mobile breakpoints.
+- [ ] Empty and loading states do not imply live sensor connectivity.
+- [ ] Contrast, keyboard navigation, and touch target sizes are reviewed manually.
+- [ ] Existing authentication, Firestore, and AI capture behavior remains unchanged.
