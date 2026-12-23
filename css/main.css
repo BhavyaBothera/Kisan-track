@@ -564,3 +564,83 @@ ol {
 .status-dot {
   animation: pulse-green 2s infinite;
 }
+
+
+/* ── KisanTrack Command Center polish ────────────────────── */
+:root {
+  --kt-canvas: #101710;
+  --kt-surface: #1b281b;
+  --kt-surface-raised: #202d20;
+  --kt-lime: #b7f34a;
+  --kt-ivory: #f4f7ec;
+  --kt-sage: #a7b29e;
+  --kt-amber: #f3b85a;
+  --kt-coral: #ff786b;
+  --kt-focus-ring: 0 0 0 3px rgba(183, 243, 74, 0.28);
+}
+
+/* Keep the existing palette variables as the compatibility layer. */
+:root {
+  --bg-primary: var(--kt-canvas);
+  --bg-card: var(--kt-surface);
+  --bg-card-hover: var(--kt-surface-raised);
+  --bg-input: #172117;
+  --bg-sidebar: #121b12;
+  --accent-green: var(--kt-lime);
+  --accent-amber: var(--kt-amber);
+  --text-primary: var(--kt-ivory);
+  --text-muted: var(--kt-sage);
+  --border: #354435;
+  --border-hover: #526b52;
+  --glow-green: rgba(183, 243, 74, 0.14);
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--kt-lime);
+  outline-offset: 3px;
+  box-shadow: var(--kt-focus-ring);
+}
+
+:where(button, .btn, .filter-btn, .nav-link) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card {
+  background: linear-gradient(145deg, rgba(32, 45, 32, 0.96), rgba(24, 35, 24, 0.96));
+  border-color: rgba(167, 178, 158, 0.16);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  transition: border-color var(--transition-normal), background var(--transition-normal), transform var(--transition-normal);
+}
+
+.card:hover {
+  border-color: rgba(183, 243, 74, 0.24);
+}
+
+.btn-primary,
+.filter-btn.active {
+  background: var(--kt-lime);
+  border-color: var(--kt-lime);
+  color: #17210d;
+}
+
+.btn-primary:hover {
+  background: #c8ff68;
+  box-shadow: 0 8px 24px rgba(183, 243, 74, 0.2);
+}
+
+.search-input:focus,
+.styled-select:focus {
+  border-color: var(--kt-lime);
+  box-shadow: var(--kt-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
