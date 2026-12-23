@@ -389,3 +389,187 @@
   .nexus-card, .nexus-gauge-card, .nexus-pulse-dot { transition: none; animation: none; }
   .nexus-card:hover { transform: none; }
 }
+
+/* ── 7. AGriTech COMMAND CENTER REFINEMENT ───────────────── */
+.nexus-header {
+  border-left-color: var(--kt-lime, #b7f34a);
+  padding: 4px 0 4px 22px;
+  margin-bottom: 28px;
+  background: linear-gradient(90deg, rgba(183, 243, 74, 0.045), transparent 72%);
+}
+
+.nexus-header h1 {
+  color: var(--kt-ivory, #f4f7ec);
+  text-shadow: none;
+  text-transform: none;
+  letter-spacing: -0.045em;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.12;
+}
+
+.nexus-header .subtitle {
+  font-family: var(--font-body, 'Noto Sans', sans-serif);
+  color: var(--kt-sage, #a7b29e);
+  opacity: 1;
+  letter-spacing: 0.015em;
+}
+
+.nexus-grid {
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.nexus-card {
+  background: linear-gradient(145deg, rgba(32, 45, 32, 0.94), rgba(22, 32, 22, 0.96));
+  border: 1px solid rgba(167, 178, 158, 0.15);
+  border-radius: 20px;
+  padding: clamp(18px, 2vw, 24px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(10px);
+  transform: none;
+}
+
+.nexus-card::before {
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-color: var(--kt-lime, #b7f34a);
+  opacity: 0.22;
+}
+
+.nexus-card:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(145deg, rgba(38, 53, 38, 0.98), rgba(25, 37, 25, 0.98));
+  border-color: rgba(183, 243, 74, 0.32);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.26), 0 0 18px rgba(183, 243, 74, 0.06);
+}
+
+.nexus-card .label {
+  color: var(--kt-sage, #a7b29e);
+  font-size: 0.7rem;
+  letter-spacing: 0.11em;
+  line-height: 1.4;
+}
+
+.nexus-card .value {
+  color: var(--kt-ivory, #f4f7ec);
+  font-size: clamp(2rem, 2.8vw, 2.55rem);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.nexus-card .delta {
+  font-family: var(--font-body, 'Noto Sans', sans-serif);
+  font-size: 0.76rem;
+}
+
+.nexus-bio-container {
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.nexus-bio-gauge {
+  background: radial-gradient(circle at 50% 38%, rgba(183, 243, 74, 0.09), transparent 68%), #182318;
+  border-color: rgba(167, 178, 158, 0.17);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.nexus-bio-gauge svg {
+  filter: drop-shadow(0 0 10px rgba(183, 243, 74, 0.16));
+}
+
+.nexus-bio-score .num {
+  color: var(--kt-ivory, #f4f7ec);
+  text-shadow: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.nexus-bio-score .lab {
+  color: var(--kt-lime, #b7f34a);
+  letter-spacing: 0.14em;
+}
+
+.nexus-stat-pill {
+  background: rgba(183, 243, 74, 0.08);
+  border-color: rgba(183, 243, 74, 0.2);
+  color: var(--kt-lime, #b7f34a);
+  letter-spacing: 0.035em;
+}
+
+.nexus-gauge-card {
+  background: linear-gradient(160deg, rgba(27, 40, 27, 0.96), rgba(17, 25, 17, 0.96));
+  border-color: rgba(167, 178, 158, 0.14);
+  padding: clamp(18px, 2.5vw, 28px);
+}
+
+.nexus-gauge-card:hover {
+  border-color: rgba(183, 243, 74, 0.3);
+  background: linear-gradient(160deg, rgba(32, 47, 32, 0.98), rgba(18, 27, 18, 0.98));
+}
+
+.nexus-gauge-header {
+  color: var(--kt-sage, #a7b29e);
+  font-family: var(--font-body, 'Noto Sans', sans-serif);
+  letter-spacing: 0.08em;
+}
+
+.nexus-gauge-value .num {
+  color: var(--kt-ivory, #f4f7ec);
+  font-variant-numeric: tabular-nums;
+}
+
+.nexus-gauge-value .unit {
+  color: var(--kt-sage, #a7b29e);
+}
+
+@media (max-width: 1100px) {
+  .nexus-grid { gap: 14px; }
+  .nexus-bio-container { gap: 16px; }
+}
+
+@media (max-width: 600px) {
+  .nexus-header {
+    padding-left: 14px;
+    margin-bottom: 22px;
+  }
+
+  .nexus-header h1 {
+    letter-spacing: -0.035em;
+  }
+
+  .nexus-grid {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .nexus-card {
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .nexus-card .value {
+    font-size: 2rem;
+  }
+
+  .nexus-bio-gauge {
+    min-height: 260px;
+    padding: 22px;
+  }
+
+  .nexus-vitals-hud {
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .nexus-gauge-card {
+    border-radius: 16px;
+  }
+}
+
+@media (hover: none) {
+  .nexus-card:hover,
+  .nexus-gauge-card:hover {
+    transform: none;
+  }
+}
